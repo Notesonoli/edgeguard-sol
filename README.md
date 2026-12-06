@@ -24,10 +24,14 @@
 - Computes concentrated **Capital Multiplier**, **Active-Liquidity Calibrated APR** (normalizing concentration against `4x` baseline pool TVL width to avoid inflated passive-tick projections), **Log-Normal Out-of-Range Probability** using realized OHLCV $\sigma$, and **Impermanent Loss Breakeven Days**.
 - Renders the full payoff curve (`0.5x` to `2.0x` entry price) comparing **Net LP vs. HODL (with fees)** against **Pure Impermanent Loss**.
 
+![EdgeGuard CLMM LP Stress-Tester](screenshots/edgeguard-clmm.png)
+
 ### 3. Wallet Beta & Crash Stress-Test + OHLCV Correlation Matrix
 - Supports **Phantom / Solflare** browser wallets (`Mainnet-Beta` & `Devnet` read-only `getBalance` + `getParsedTokenAccountsByOwner` SPL discovery) plus a one-click **Load Demo Solana Whale** portfolio (`SOL`, `JUP`, `BONK`, `USDC`).
 - Calculates empirical **Asset Beta vs. SOL**, **Weighted Portfolio Beta**, **Projected Crash Drawdown** under an interactive `-10%` to `-60%` SOL shock slider, and a live **Pearson ($r$) Return Correlation Matrix** across 30-day CoinGecko OHLCV returns.
 - Includes optional wallet message signing (`Sign On-Chain Risk Mandate`) committing your Kelly risk cap in writing.
+
+![EdgeGuard Wallet Beta & Crash Test](screenshots/edgeguard-stress.png)
 
 ### 4. Paper-Trading Risk Journal (`localStorage` + Live Mark-to-Market & CSV Export)
 - Log pre-sized paper trades directly from Tab 1 into a persistent browser ledger with color-coded Kelly verdict badges, refresh **Unrealized P&L** live against CoinGecko multi-token pricing, and export the full trade ledger via **`↓ Export CSV`**.
