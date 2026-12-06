@@ -3,6 +3,7 @@
 **EdgeGuard** is an execution-aware quantitative risk terminal for Solana spot/perp traders and Concentrated Liquidity Market Makers (CLMM LPs). Instead of charting prices alone, EdgeGuard answers two questions before you click Swap or Deposit: ***"Are the numbers right, and is the risk handled?"***
 
 - **Live Deployed App:** https://edgeguard-sol.nightshift-oli.workers.dev
+- **Watch Demo (2 min):** https://youtu.be/rmQq_S6azQQ
 - **Target Network:** Solana (`Mainnet-Beta` & `Devnet` RPC + Solana SPL tokens)
 - **Built For:** Superteam Earn — *Long Tail: Trading & Financial Markets with CoinGecko Data*
 
