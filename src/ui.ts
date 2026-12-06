@@ -6,29 +6,32 @@ export function renderAppHtml(): string {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>EdgeGuard — Solana Quant Risk, Kelly Sizing &amp; CLMM Stress-Tester</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #06080D;
-      --surface: #0E131D;
-      --surface-2: #151C2B;
-      --surface-3: #1C2538;
+      --bg: #080A0E;
+      --surface: #0E1117;
+      --surface-2: #141922;
+      --surface-3: #1C2330;
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.15);
-      --text: #F4F7FC;
-      --text-2: #C3CCE0;
-      --muted: #7F8CA6;
-      --green: #14F195;
-      --green-bg: rgba(20, 241, 149, 0.12);
-      --purple: #9945FF;
-      --purple-bg: rgba(153, 69, 255, 0.16);
-      --amber: #FFB020;
-      --amber-bg: rgba(255, 176, 32, 0.14);
-      --red: #FF4D6A;
-      --red-bg: rgba(255, 77, 106, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F1F5F9;
+      --text-2: #CBD5E1;
+      --muted: #8491A6;
+      --green: #2CEAA3;
+      --green-bg: rgba(44, 234, 163, 0.10);
+      --purple: #8B5CF6;
+      --purple-bg: rgba(139, 92, 246, 0.14);
+      --amber: #F59E0B;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --red: #F43F5E;
+      --red-bg: rgba(244, 63, 94, 0.12);
       --blue: #38BDF8;
       accent-color: var(--green);
-      scrollbar-color: #2c374c #0a0e16;
+      scrollbar-color: #2c374c #080a0e;
     }
 
     * { box-sizing: border-box; }
@@ -37,25 +40,27 @@ export function renderAppHtml(): string {
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
-    .num { font-variant-numeric: tabular-nums; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .num { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(6, 8, 13, 0.9);
+      background: rgba(8, 10, 14, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -64,28 +69,31 @@ export function renderAppHtml(): string {
     }
     .brand-group { display: flex; align-items: center; gap: 10px; }
     .logo {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      border: 1.5px solid var(--green);
-      background: linear-gradient(135deg, rgba(20,241,149,0.22), rgba(153,69,255,0.22));
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(44, 234, 163, 0.45);
+      background: linear-gradient(135deg, rgba(44,234,163,0.16), rgba(139,92,246,0.18));
       display: grid;
       place-items: center;
-      font-weight: 900;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
       color: var(--green);
-      font-size: 14px;
+      font-size: 12px;
+      letter-spacing: -0.02em;
     }
-    .brand-title { font-weight: 900; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-title { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
     .badge {
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--purple);
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid rgba(139, 92, 246, 0.45);
       background: var(--purple-bg);
-      color: var(--text);
+      color: #DDD6FE;
+      margin-left: 6px;
     }
 
     .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -94,30 +102,33 @@ export function renderAppHtml(): string {
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
       color: var(--text-2);
-      border-radius: 999px;
-      padding: 7px 13px;
+      border-radius: 6px;
+      padding: 6px 12px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 500;
+      font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .pill-btn:hover { border-color: var(--green); color: var(--text); }
     .pill-primary {
       background: var(--green);
-      color: #06080D;
+      color: #06110C;
       border-color: var(--green);
-      font-weight: 900;
+      font-weight: 600;
     }
-    .pill-primary:hover { opacity: 0.92; color: #06080D; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+    .pill-primary:hover { opacity: 0.92; color: #06110C; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; }
 
     .container {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 18px 20px 36px;
+      padding: 16px 20px 32px;
     }
 
     .tablist {
@@ -125,7 +136,7 @@ export function renderAppHtml(): string {
       gap: 4px;
       overflow-x: auto;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .tab-btn {
       position: relative;
@@ -133,33 +144,34 @@ export function renderAppHtml(): string {
       appearance: none;
       background: transparent;
       border: none;
+      font-family: inherit;
       color: var(--muted);
-      padding: 11px 16px;
-      font-size: 13.5px;
-      font-weight: 700;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
     }
     .tab-btn:hover { color: var(--text-2); }
-    .tab-btn[aria-selected="true"] { color: var(--green); }
+    .tab-btn[aria-selected="true"] { color: var(--green); font-weight: 600; }
     .tab-btn[aria-selected="true"]::after {
       content: "";
       position: absolute;
       inset: auto 8px 0 8px;
-      border-block-end: 2.5px solid var(--green);
+      border-block-end: 2px solid var(--green);
     }
 
     .token-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
     }
     .token-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .chip {
@@ -167,48 +179,81 @@ export function renderAppHtml(): string {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text-2);
-      border-radius: 999px;
-      padding: 6px 12px;
+      font-family: inherit;
+      border-radius: 6px;
+      padding: 5px 10px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
+    .chip:hover { border-color: var(--border-strong); color: var(--text); }
     .chip.active {
-      border-color: var(--green);
+      border-color: rgba(44, 234, 163, 0.55);
       background: var(--green-bg);
       color: var(--green);
     }
-    .mint-form { display: flex; gap: 8px; flex: 1; min-width: 250px; max-width: 440px; }
+    .mint-form { display: flex; gap: 8px; flex: 1; min-width: 260px; max-width: 470px; align-items: center; }
     .input, select {
       width: 100%;
       background: var(--surface-2);
       border: 1px solid var(--border-strong);
       color: var(--text);
-      border-radius: 10px;
-      padding: 8px 11px;
+      font-family: inherit;
+      border-radius: 8px;
+      padding: 7px 10px;
       font-size: 12.5px;
+    }
+    .input.mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+    .hygiene-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .hygiene-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(44, 234, 163, 0.28);
+    }
+    .hygiene-pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.35);
     }
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 10px;
+      padding: 11px 13px;
     }
-    .kpi-label { font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .kpi-val { font-size: 20px; font-weight: 900; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-label { font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-val { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .two-col {
       display: grid;
-      grid-template-columns: minmax(310px, 400px) 1fr;
-      gap: 16px;
+      grid-template-columns: minmax(310px, 390px) 1fr;
+      gap: 14px;
       align-items: start;
     }
     @media (max-width: 920px) {
@@ -218,32 +263,48 @@ export function renderAppHtml(): string {
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 10px;
+      padding: 14px 16px;
     }
     .card-title {
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 11.5px;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       color: var(--muted);
       margin: 0 0 12px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .control-group { margin-bottom: 13px; }
+    .control-group { margin-bottom: 12px; }
     .control-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--text-2);
       margin-bottom: 5px;
     }
+    .mini-chip {
+      appearance: none;
+      border: 1px solid rgba(44, 234, 163, 0.35);
+      background: var(--green-bg);
+      color: var(--green);
+      font-family: 'JetBrains Mono', monospace;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mini-chip:hover { border-color: var(--green); }
     input[type="range"] {
       width: 100%;
       cursor: pointer;
@@ -257,47 +318,51 @@ export function renderAppHtml(): string {
 
     .verdict-pill {
       display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
       letter-spacing: 0.04em;
+      white-space: nowrap;
     }
-    .v-good { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
-    .v-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); }
-    .v-bad { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+    .v-good { background: var(--green-bg); color: var(--green); border: 1px solid rgba(44, 234, 163, 0.45); }
+    .v-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.45); }
+    .v-bad { background: var(--red-bg); color: var(--red); border: 1px solid rgba(244, 63, 94, 0.45); }
 
     .stat-pair-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .mini-stat {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 8px;
+      padding: 9px 11px;
     }
-    .mini-stat .label { font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .mini-stat .val { font-size: 16.5px; font-weight: 900; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .mini-stat .label { font-size: 10.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .mini-stat .val { font-family: 'JetBrains Mono', monospace; font-size: 15.5px; font-weight: 600; margin-top: 3px; font-variant-numeric: tabular-nums; }
 
     .canvas-wrap {
-      background: #080B12;
+      background: #07090D;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 8px;
+      padding: 10px 12px;
       margin-bottom: 12px;
     }
-    canvas { width: 100%; height: 270px; display: block; }
+    canvas { width: 100%; height: 255px; display: block; }
+    #ohlcvCanvas { height: 112px; }
 
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .btn {
       appearance: none;
-      border-radius: 11px;
-      padding: 11px 16px;
-      font-size: 13px;
-      font-weight: 800;
+      border-radius: 6px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
@@ -307,15 +372,17 @@ export function renderAppHtml(): string {
       align-items: center;
       justify-content: center;
       gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn:hover { border-color: var(--green); }
-    .btn-green { background: var(--green); border-color: var(--green); color: #06080D; font-weight: 900; }
-    .btn-purple { background: var(--purple-bg); border-color: var(--purple); color: var(--text); }
+    .btn-green { background: var(--green); border-color: var(--green); color: #06110C; font-weight: 600; }
+    .btn-purple { background: var(--purple-bg); border-color: rgba(139, 92, 246, 0.5); color: #EDE9FE; }
 
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
-    .corr-cell { text-align: center; font-weight: 800; border-radius: 6px; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .corr-cell { text-align: center; font-weight: 600; border-radius: 5px; }
 
     .status-line {
       font-size: 12px;
@@ -324,7 +391,7 @@ export function renderAppHtml(): string {
       min-height: 18px;
     }
     .footer {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 0 20px 26px;
       display: flex;
@@ -335,7 +402,7 @@ export function renderAppHtml(): string {
       font-size: 12px;
       color: var(--muted);
     }
-    .footer a { color: var(--green); text-decoration: none; font-weight: 700; }
+    .footer a { color: var(--green); text-decoration: none; font-weight: 500; }
   </style>
 </head>
 <body>
@@ -381,6 +448,11 @@ export function renderAppHtml(): string {
       </form>
     </section>
 
+    <div class="hygiene-bar">
+      <span class="hygiene-pill" id="poolHygieneBadge">✓ Pool Hygiene: Screening Solana liquidity...</span>
+      <span class="mono" id="poolHygieneSub">Live CoinGecko Onchain OHLCV &amp; reserve telemetry</span>
+    </div>
+
     <section class="kpi-grid" aria-label="Live CoinGecko OHLCV Telemetry">
       <div class="kpi-card">
         <div class="kpi-label" id="kpiSymbolLabel">SOL Price (USD)</div>
@@ -388,7 +460,7 @@ export function renderAppHtml(): string {
         <div class="kpi-sub" id="kpiPoolMeta">Loading CoinGecko pool...</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Annualized Volatility (σ)</div>
+        <div class="kpi-label">Annualized Volatility (<span style="text-transform:none">σ</span>)</div>
         <div class="kpi-val num" id="kpiVol">—</div>
         <div class="kpi-sub" id="kpiAtr">ATR-14: —</div>
       </div>
@@ -431,7 +503,10 @@ export function renderAppHtml(): string {
           </div>
 
           <div class="control-group">
-            <div class="control-head"><span>Stop-Loss Distance (%)</span><span class="mono" id="valStop">6.0%</span></div>
+            <div class="control-head">
+              <span>Stop-Loss Distance (%) <button type="button" class="mini-chip" id="atrStopBtn">Use 1.5× ATR</button></span>
+              <span class="mono" id="valStop">6.0%</span>
+            </div>
             <input type="range" id="inStop" min="1" max="25" step="0.5" value="6">
           </div>
 
@@ -499,6 +574,16 @@ export function renderAppHtml(): string {
               <div class="val num" id="outMedian">—</div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h2 class="card-title">
+          <span id="ohlcvChartTitle">30D CoinGecko OHLCV Price &amp; Drawdown Envelope</span>
+          <span class="mono" id="ohlcvChartMeta" style="font-size:11px; color:var(--text-2)">30D Close vs. Running Peak</span>
+        </h2>
+        <div class="canvas-wrap" style="margin-bottom:0">
+          <canvas id="ohlcvCanvas"></canvas>
         </div>
       </div>
     </div>
@@ -572,7 +657,7 @@ export function renderAppHtml(): string {
           <div class="canvas-wrap">
             <canvas id="lpCanvas"></canvas>
           </div>
-          <div class="status-line" id="lpNote">Solid green = Net LP vs HODL (with fees) · Dashed red = Pure Impermanent Loss</div>
+          <div class="status-line" id="lpNote">Active-liquidity model (4× baseline TVL width) · Solid mint = Net LP vs HODL · Dashed crimson = Pure IL</div>
         </div>
       </div>
     </div>
@@ -642,6 +727,7 @@ export function renderAppHtml(): string {
           <span>Paper-Trading Risk Ledger (Live CoinGecko Mark-to-Market)</span>
           <div class="btn-row" style="margin-top:0">
             <button type="button" class="btn" id="refreshJournalBtn">↻ Refresh Live Prices</button>
+            <button type="button" class="btn btn-purple" id="exportCsvBtn">↓ Export CSV</button>
             <button type="button" class="btn" id="clearJournalBtn" style="color:var(--red)">Clear Ledger</button>
           </div>
         </h2>
@@ -703,16 +789,20 @@ export function renderAppHtml(): string {
         if (primaryAddr) raw.push(primaryAddr);
         raw = raw.concat(young);
         var seen = {};
-        return raw.filter(function (a) {
-          if (!a || seen[a]) return false;
-          seen[a] = true;
-          return true;
-        });
+        return {
+          youngCount: young.length,
+          candidates: raw.filter(function (a) {
+            if (!a || seen[a]) return false;
+            seen[a] = true;
+            return true;
+          })
+        };
       }
 
       async function resolvePoolOhlcv(mint, poolObjs, primaryAddr) {
-        var candidates = rankCandidatePools(mint, poolObjs, primaryAddr);
-        var best = { poolAddress: candidates[0] || primaryAddr || '', list: [], switched: false };
+        var ranked = rankCandidatePools(mint, poolObjs, primaryAddr);
+        var candidates = ranked.candidates;
+        var best = { poolAddress: candidates[0] || primaryAddr || '', list: [], switched: false, youngCount: ranked.youngCount };
         for (var i = 0; i < candidates.length && i < 3; i++) {
           var addr = candidates[i];
           try {
@@ -720,7 +810,7 @@ export function renderAppHtml(): string {
             var json = await res.json();
             var list = (json.data && json.data.attributes && json.data.attributes.ohlcv_list) || [];
             if (list.length > best.list.length) {
-              best = { poolAddress: addr, list: list, switched: addr !== primaryAddr };
+              best = { poolAddress: addr, list: list, switched: addr !== primaryAddr, youngCount: ranked.youngCount };
             }
             if (list.length >= 10) return best;
           } catch (e) {}
@@ -737,10 +827,10 @@ export function renderAppHtml(): string {
         vol24hUsd: 50000000,
         poolAddress: '',
         dexName: 'raydium',
-        ohlcvMetrics: { annualizedVolPct: 85, atr14Pct: 6, maxDrawdownPct: 22, var95DailyPct: 7.5, var99DailyPct: 10.5, periodReturnPct: 0, dailyLogReturns: [] },
+        ohlcvMetrics: { annualizedVolPct: 85, atr14Pct: 6, maxDrawdownPct: 22, var95DailyPct: 7.5, var99DailyPct: 10.5, periodReturnPct: 0, dailyLogReturns: [], closes: [], peaks: [] },
         trendingPools: [],
         kellyFraction: 0.5,
-        feeTierPct: 0.25,
+        feeTierPct: 0.04,
         walletAddress: null,
         walletProvider: null,
         portfolioAssets: [],
@@ -804,15 +894,19 @@ export function renderAppHtml(): string {
         if (sorted.length < 2) return state.ohlcvMetrics;
         var returns = [];
         var trs = [];
+        var closes = [sorted[0][4]];
+        var peaks = [sorted[0][4]];
         var peak = sorted[0][4];
         var maxDd = 0;
         for (var i = 1; i < sorted.length; i++) {
           var pc = sorted[i - 1][4], h = sorted[i][2], l = sorted[i][3], c = sorted[i][4];
+          closes.push(c);
           if (pc > 0 && c > 0) {
             returns.push(Math.log(c / pc));
             trs.push((Math.max(h - l, Math.abs(h - pc), Math.abs(l - pc)) / c) * 100);
           }
           if (c > peak) peak = c;
+          peaks.push(peak);
           if (peak > 0) maxDd = Math.max(maxDd, ((peak - c) / peak) * 100);
         }
         var mean = returns.reduce(function (a, b) { return a + b; }, 0) / Math.max(1, returns.length);
@@ -829,8 +923,60 @@ export function renderAppHtml(): string {
           maxDrawdownPct: maxDd,
           var95DailyPct: 1.64485 * std * 100,
           var99DailyPct: 2.32635 * std * 100,
-          dailyLogReturns: returns
+          dailyLogReturns: returns,
+          closes: closes,
+          peaks: peaks
         };
+      }
+
+      function drawOhlcvChart(metrics) {
+        var canvas = document.getElementById('ohlcvCanvas');
+        if (!canvas || !metrics.closes || metrics.closes.length < 2) return;
+        var dpr = window.devicePixelRatio || 1;
+        var w = canvas.clientWidth || 840, h = canvas.clientHeight || 112;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        var ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        var padL = 58, padR = 14, padT = 10, padB = 18;
+        var cw = w - padL - padR, ch = h - padT - padB;
+        var all = metrics.closes.concat(metrics.peaks);
+        var minV = Math.min.apply(null, all) * 0.97;
+        var maxV = Math.max.apply(null, all) * 1.03;
+        if (maxV <= minV) maxV = minV + 1;
+        function xAt(i) { return padL + (i / (metrics.closes.length - 1)) * cw; }
+        function yAt(v) { return padT + ch - ((v - minV) / (maxV - minV)) * ch; }
+
+        // Drawdown fill between peak and close
+        ctx.beginPath();
+        metrics.peaks.forEach(function (v, i) { if (i === 0) ctx.moveTo(xAt(i), yAt(v)); else ctx.lineTo(xAt(i), yAt(v)); });
+        for (var j = metrics.closes.length - 1; j >= 0; j--) ctx.lineTo(xAt(j), yAt(metrics.closes[j]));
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.13)';
+        ctx.fill();
+
+        // Running peak line
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        metrics.peaks.forEach(function (v, i) { if (i === 0) ctx.moveTo(xAt(i), yAt(v)); else ctx.lineTo(xAt(i), yAt(v)); });
+        ctx.stroke();
+
+        // Close price line
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#2CEAA3';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        metrics.closes.forEach(function (v, i) { if (i === 0) ctx.moveTo(xAt(i), yAt(v)); else ctx.lineTo(xAt(i), yAt(v)); });
+        ctx.stroke();
+
+        ctx.fillStyle = '#8491A6';
+        ctx.font = '10.5px "JetBrains Mono", monospace';
+        ctx.fillText(fmtUsd(maxV), 4, padT + 8);
+        ctx.fillText(fmtUsd(minV), 4, h - padB);
+        ctx.fillText('30D Start · Dashed = Running High · Shaded = Drawdown Depth', padL, h - 4);
       }
 
       function computeKelly(p) {
@@ -910,8 +1056,8 @@ export function renderAppHtml(): string {
           var gy = padT + (g / 4) * ch;
           ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
           var val = maxV - (g / 4) * (maxV - minV);
-          ctx.fillStyle = '#7F8CA6';
-          ctx.font = '11px monospace';
+          ctx.fillStyle = '#8491A6';
+          ctx.font = '11px "JetBrains Mono", monospace';
           ctx.fillText(fmtUsd(val), 6, gy + 4);
         }
 
@@ -920,30 +1066,30 @@ export function renderAppHtml(): string {
         mc.p90.forEach(function (v, i) { if (i === 0) ctx.moveTo(xAt(i), yAt(v)); else ctx.lineTo(xAt(i), yAt(v)); });
         for (var j = mc.p10.length - 1; j >= 0; j--) ctx.lineTo(xAt(j), yAt(mc.p10[j]));
         ctx.closePath();
-        ctx.fillStyle = 'rgba(20, 241, 149, 0.10)';
+        ctx.fillStyle = 'rgba(44, 234, 163, 0.10)';
         ctx.fill();
 
         // Baseline initial equity
         ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.24)';
         ctx.beginPath(); ctx.moveTo(padL, yAt(initialEq)); ctx.lineTo(w - padR, yAt(initialEq)); ctx.stroke();
 
         function line(arr, color, dash) {
           ctx.setLineDash(dash || []);
           ctx.strokeStyle = color;
-          ctx.lineWidth = dash ? 1.6 : 2.5;
+          ctx.lineWidth = dash ? 1.6 : 2.4;
           ctx.beginPath();
           arr.forEach(function (v, i) { if (i === 0) ctx.moveTo(xAt(i), yAt(v)); else ctx.lineTo(xAt(i), yAt(v)); });
           ctx.stroke();
         }
-        line(mc.p90, '#9945FF', [5, 4]);
-        line(mc.p10, '#FF4D6A', [5, 4]);
-        line(mc.p50, '#14F195', null);
+        line(mc.p90, '#8B5CF6', [5, 4]);
+        line(mc.p10, '#F43F5E', [5, 4]);
+        line(mc.p50, '#2CEAA3', null);
 
         ctx.setLineDash([]);
-        ctx.fillStyle = '#C3CCE0';
-        ctx.font = '11px sans-serif';
-        ctx.fillText('P90 Upside (Purple) · P50 Median (Green) · P10 Downside (Red) · 50 Trades', padL, h - 6);
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '11px "Inter", sans-serif';
+        ctx.fillText('P90 Upside (Indigo) · P50 Median (Mint) · P10 Downside (Crimson) · 50 Trades', padL, h - 6);
       }
 
       var lastKelly = null;
@@ -986,6 +1132,12 @@ export function renderAppHtml(): string {
 
       ['inAccount', 'inWinRate', 'inRR', 'inStop', 'inLev'].forEach(function (id) {
         document.getElementById(id).addEventListener('input', updateSizer);
+      });
+      document.getElementById('atrStopBtn').addEventListener('click', function () {
+        var atrStop = Math.min(25, Math.max(1, Math.round((state.ohlcvMetrics.atr14Pct || 6) * 1.5 * 2) / 2));
+        document.getElementById('inStop').value = String(atrStop);
+        updateSizer();
+        document.getElementById('sizerStatus').textContent = 'Snapped stop-loss to 1.5x ATR-14 (' + atrStop.toFixed(1) + '%) from live CoinGecko OHLCV.';
       });
       document.querySelectorAll('#kellyButtons .chip').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -1030,7 +1182,8 @@ export function renderAppHtml(): string {
         var pa = p0 * (1 + minPct / 100), pb = p0 * (1 + maxPct / 100);
         var mult = Math.min(25, Math.max(1, 1 / Math.max(0.04, 1 - Math.sqrt(pa / pb))));
         var baseApr = pool.reserve > 0 ? ((pool.vol24 * (state.feeTierPct / 100) * 365) / pool.reserve) * 100 : 0;
-        var concApr = baseApr * Math.min(mult, 6);
+        var relMult = Math.max(0.5, Math.min(3.0, mult / 4.0));
+        var concApr = baseApr * relMult;
         var sigmaT = Math.max(0.01, (state.ohlcvMetrics.annualizedVolPct / 100) * Math.sqrt(days / 365));
         var inProb = Math.max(0, Math.min(1, normalCdf(Math.log(pb / p0) / sigmaT) - normalCdf(Math.log(pa / p0) / sigmaT)));
         var oor = (1 - inProb) * 100;
@@ -1072,25 +1225,25 @@ export function renderAppHtml(): string {
         // Active range highlight
         var rx1 = Math.max(padL, xAt(1 + minPct / 100));
         var rx2 = Math.min(w - padR, xAt(1 + maxPct / 100));
-        ctx.fillStyle = 'rgba(153, 69, 255, 0.12)';
+        ctx.fillStyle = 'rgba(139, 92, 246, 0.14)';
         ctx.fillRect(rx1, padT, Math.max(0, rx2 - rx1), ch);
 
         ctx.strokeStyle = 'rgba(255,255,255,0.22)';
         ctx.setLineDash([4, 4]);
         ctx.beginPath(); ctx.moveTo(padL, yAt(0)); ctx.lineTo(w - padR, yAt(0)); ctx.stroke();
 
-        ctx.strokeStyle = '#FF4D6A'; ctx.lineWidth = 1.8;
+        ctx.strokeStyle = '#F43F5E'; ctx.lineWidth = 1.8;
         ctx.beginPath();
         pts.forEach(function (pt, idx) { if (idx === 0) ctx.moveTo(xAt(pt.ratio), yAt(pt.il)); else ctx.lineTo(xAt(pt.ratio), yAt(pt.il)); });
         ctx.stroke();
 
         ctx.setLineDash([]);
-        ctx.strokeStyle = '#14F195'; ctx.lineWidth = 2.6;
+        ctx.strokeStyle = '#2CEAA3'; ctx.lineWidth = 2.4;
         ctx.beginPath();
         pts.forEach(function (pt, idx) { if (idx === 0) ctx.moveTo(xAt(pt.ratio), yAt(pt.net)); else ctx.lineTo(xAt(pt.ratio), yAt(pt.net)); });
         ctx.stroke();
 
-        ctx.fillStyle = '#7F8CA6'; ctx.font = '11px monospace';
+        ctx.fillStyle = '#8491A6'; ctx.font = '11px "JetBrains Mono", monospace';
         var yZero = yAt(0);
         ctx.fillText(maxY.toFixed(1) + '%', 6, padT + 10);
         if (Math.abs(yZero - (padT + 10)) > 14 && Math.abs(yZero - (h - padB)) > 14) {
@@ -1106,14 +1259,31 @@ export function renderAppHtml(): string {
         ctx.textAlign = 'left';
       }
 
-      ['inLpCap', 'inLpMin', 'inLpMax', 'inLpDays', 'lpPoolSelect'].forEach(function (id) {
+      function setFeeTier(feePct) {
+        state.feeTierPct = feePct;
+        document.querySelectorAll('#feeTierBtns .chip').forEach(function (c) {
+          c.classList.toggle('active', Number(c.getAttribute('data-fee')) === feePct);
+        });
+      }
+
+      function autoMatchFeeTierForPool() {
+        var selIdx = Number(document.getElementById('lpPoolSelect').value || 0);
+        var pool = state.trendingPools[selIdx];
+        if (!pool) return;
+        var isTightMajor = /SOL\s*\/\s*USDC|USDC\s*\/\s*USDT|USD/i.test(pool.name) && pool.reserve >= 500000;
+        setFeeTier(isTightMajor ? 0.04 : 0.25);
+      }
+
+      ['inLpCap', 'inLpMin', 'inLpMax', 'inLpDays'].forEach(function (id) {
         document.getElementById(id).addEventListener('input', updateLp);
+      });
+      document.getElementById('lpPoolSelect').addEventListener('input', function () {
+        autoMatchFeeTierForPool();
+        updateLp();
       });
       document.querySelectorAll('#feeTierBtns .chip').forEach(function (b) {
         b.addEventListener('click', function () {
-          document.querySelectorAll('#feeTierBtns .chip').forEach(function (c) { c.classList.remove('active'); });
-          b.classList.add('active');
-          state.feeTierPct = Number(b.getAttribute('data-fee'));
+          setFeeTier(Number(b.getAttribute('data-fee')));
           updateLp();
         });
       });
@@ -1148,8 +1318,18 @@ export function renderAppHtml(): string {
           document.getElementById('kpiVol24').textContent = '24h Vol: ' + fmtUsd(state.vol24hUsd);
 
           var resolved = await resolvePoolOhlcv(mint, pools, state.poolAddress);
+          var badgeEl = document.getElementById('poolHygieneBadge');
+          var subEl = document.getElementById('poolHygieneSub');
           if (resolved.poolAddress) {
             state.poolAddress = resolved.poolAddress;
+            if (resolved.switched && resolved.youngCount > 0) {
+              badgeEl.className = 'hygiene-pill warn';
+              badgeEl.textContent = '✓ Pool Hygiene: Filtered ' + resolved.youngCount + ' young/wash pool · Anchored on mature 30D pool';
+            } else {
+              badgeEl.className = 'hygiene-pill';
+              badgeEl.textContent = '✓ Pool Hygiene: Verified mature 30D OHLCV pool';
+            }
+            subEl.textContent = 'Pool: ' + state.poolAddress.slice(0, 6) + '...' + state.poolAddress.slice(-6);
             if (resolved.switched) {
               try {
                 var poolRes = await fetch('/api/solana/pool/' + encodeURIComponent(state.poolAddress));
@@ -1174,6 +1354,9 @@ export function renderAppHtml(): string {
               document.getElementById('kpiMaxDd').textContent = '-' + m.maxDrawdownPct.toFixed(1) + '%';
               document.getElementById('kpiRet').textContent = '30D Return: ' + (m.periodReturnPct >= 0 ? '+' : '') + m.periodReturnPct.toFixed(1) + '%';
               document.getElementById('kpiVar').textContent = '-' + m.var95DailyPct.toFixed(1) + '% / -' + m.var99DailyPct.toFixed(1) + '%';
+              document.getElementById('ohlcvChartTitle').textContent = state.symbol + ' 30D CoinGecko OHLCV & Drawdown Envelope';
+              document.getElementById('ohlcvChartMeta').textContent = resolved.list.length + ' Daily Candles · Peak ' + fmtUsd(Math.max.apply(null, m.peaks));
+              drawOhlcvChart(m);
             }
           }
           updateSizer();
@@ -1229,6 +1412,7 @@ export function renderAppHtml(): string {
             opt.textContent = p.name + ' (' + p.dex + ' · Liq ' + fmtUsd(p.reserve) + ')';
             sel.appendChild(opt);
           });
+          autoMatchFeeTierForPool();
           updateLp();
         } catch (e) {}
       }
@@ -1455,7 +1639,9 @@ export function renderAppHtml(): string {
           var pnl = t.entryPrice > 0 ? ((liveP - t.entryPrice) / t.entryPrice) * t.notional : 0;
           totalPnl += pnl;
           var tr = document.createElement('tr');
-          tr.innerHTML = '<td><b>' + t.symbol + '</b></td><td class="num">' + fmtUsd(t.notional) + '</td><td class="num">' + fmtUsd(t.riskUsd) + '</td><td class="num">' + fmtUsd(t.entryPrice) + '</td><td class="num">' + fmtUsd(liveP) + '</td><td class="num" style="color:' + (pnl >= 0 ? 'var(--green)' : 'var(--red)') + '">' + fmtUsd(pnl) + '</td><td>' + t.verdict + '</td><td><button type="button" class="chip" data-del="' + idx + '">Close</button></td>';
+          var vCls = t.verdict === 'EDGE_POSITIVE' ? 'v-good' : t.verdict === 'MARGINAL' ? 'v-warn' : 'v-bad';
+          var vBadge = '<span class="verdict-pill ' + vCls + '">' + t.verdict.replace('_', ' ') + '</span>';
+          tr.innerHTML = '<td><b>' + t.symbol + '</b></td><td class="num">' + fmtUsd(t.notional) + '</td><td class="num">' + fmtUsd(t.riskUsd) + '</td><td class="num">' + fmtUsd(t.entryPrice) + '</td><td class="num">' + fmtUsd(liveP) + '</td><td class="num" style="color:' + (pnl >= 0 ? 'var(--green)' : 'var(--red)') + '">' + fmtUsd(pnl) + '</td><td>' + vBadge + '</td><td><button type="button" class="chip" data-del="' + idx + '">Close</button></td>';
           tbody.appendChild(tr);
         });
         document.getElementById('jPnl').textContent = fmtUsd(totalPnl);
@@ -1493,6 +1679,21 @@ export function renderAppHtml(): string {
         list.forEach(function (t) { if (map[t.mint]) t.livePrice = map[t.mint]; });
         saveJournal(list);
         renderJournal();
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', function () {
+        var list = getJournal();
+        var header = 'Timestamp,Token,Mint,NotionalUSD,RiskUSD,EntryPrice,LivePrice,PnlUSD,Verdict\\n';
+        var rows = list.map(function (t) {
+          var liveP = t.livePrice || t.entryPrice;
+          var pnl = t.entryPrice > 0 ? ((liveP - t.entryPrice) / t.entryPrice) * t.notional : 0;
+          return [new Date(t.ts).toISOString(), t.symbol, t.mint, t.notional.toFixed(2), t.riskUsd.toFixed(2), t.entryPrice, liveP, pnl.toFixed(2), t.verdict].join(',');
+        }).join('\\n');
+        var blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'edgeguard-risk-journal.csv';
+        a.click();
       });
 
       document.getElementById('clearJournalBtn').addEventListener('click', function () {

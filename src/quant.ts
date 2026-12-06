@@ -343,7 +343,13 @@ export function computeClmmLpAnalysis(params: ClmmLpParams): ClmmLpResult {
     params.poolReserveUsd > 0
       ? ((params.poolVolume24hUsd * (params.feeTierPct / 100) * 365) / params.poolReserveUsd) * 100
       : 0;
-  const concentratedAprPct = baseFullRangeAprPct * Math.min(concentrationMultiplier, 6);
+  // Account for existing pool TVL already concentrated near spot (~4x baseline width)
+  const EFFECTIVE_POOL_CONCENTRATION = 4.0;
+  const relativeShareMult = Math.max(
+    0.5,
+    Math.min(3.0, concentrationMultiplier / EFFECTIVE_POOL_CONCENTRATION)
+  );
+  const concentratedAprPct = baseFullRangeAprPct * relativeShareMult;
 
   const sigmaT = Math.max(0.01, (params.annualizedVolPct / 100) * Math.sqrt(params.horizonDays / 365));
   const zLow = Math.log(pLower / p0) / sigmaT;

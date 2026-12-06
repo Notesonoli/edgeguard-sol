@@ -14,14 +14,14 @@
 
 ### 1. Execution-Adjusted Kelly Sizer & 500-Path Monte Carlo
 - Pulls live Solana token pricing, liquidity reserves, and 30-day OHLCV candles from CoinGecko Onchain via a secure Cloudflare Worker proxy.
-- Automatically screens candidate pools by maturity (rejecting `<10`-day wash-volume pools such as newly deployed spam pairs) and anchors telemetry on deep, established liquidity (e.g., Raydium CLMM `SOL / USDC`).
-- Computes **Annualized Realized Volatility ($\sigma$)**, **ATR-14%**, **30D Max Drawdown**, and **Daily 95% / 99% Parametric VaR**.
-- Converts Win Rate, Reward:Risk, Stop-Loss %, and fractional Kelly (`0.25x` / `0.50x` / `1.00x`) into **Pool-Depth-Aware Notional Size**, estimating AMM constant-product slippage + round-trip fees to compute **Slippage-Adjusted EV / $1** (`EDGE POSITIVE` / `MARGINAL` / `NO EDGE`).
+- Automatically screens candidate pools by maturity via the **Pool Hygiene Shield** (rejecting `<10`-day young/wash pools and displaying how many were filtered) and anchors telemetry on deep, established liquidity (e.g., Raydium CLMM `SOL / USDC`).
+- Computes **Annualized Realized Volatility ($\sigma$)**, **ATR-14%**, **30D Max Drawdown**, and **Daily 95% / 99% Parametric VaR**, plus plots a **30D CoinGecko OHLCV Price & Drawdown Envelope** canvas below the sizer.
+- Includes one-click **`Use 1.5× ATR`** stop-loss auto-calibration alongside Win Rate, Reward:Risk, Stop-Loss %, and fractional Kelly (`0.25x` / `0.50x` / `1.00x`) to compute **Pool-Depth-Aware Notional Size**, AMM slippage, and **Slippage-Adjusted EV / $1** (`EDGE POSITIVE` / `MARGINAL` / `NO EDGE`).
 - Simulates **500 deterministic equity paths** over 50 trades to report **50-Trade Ruin Prob (50% DD)**, **2x Equity Hit Prob**, and **Median Terminal Equity** on a live HTML5 `<canvas>` fan chart.
 
 ### 2. CLMM LP Stress-Tester (Concentrated Liquidity IL vs. Fee Yield)
-- Populated live with canonical `SOL / USDC` plus the **20 trending Solana pools** from CoinGecko Onchain, ordered by pool liquidity depth.
-- Computes concentrated **Capital Multiplier**, **Estimated Concentrated APR**, **Log-Normal Out-of-Range Probability** using realized OHLCV $\sigma$, and **Impermanent Loss Breakeven Days**.
+- Populated live with canonical `SOL / USDC ★` plus the **20 trending Solana pools** from CoinGecko Onchain, ordered by pool liquidity depth, with automatic **`0.04%` vs `0.25%` fee-tier matching** for tight major pairs.
+- Computes concentrated **Capital Multiplier**, **Active-Liquidity Calibrated APR** (normalizing concentration against `4x` baseline pool TVL width to avoid inflated passive-tick projections), **Log-Normal Out-of-Range Probability** using realized OHLCV $\sigma$, and **Impermanent Loss Breakeven Days**.
 - Renders the full payoff curve (`0.5x` to `2.0x` entry price) comparing **Net LP vs. HODL (with fees)** against **Pure Impermanent Loss**.
 
 ### 3. Wallet Beta & Crash Stress-Test + OHLCV Correlation Matrix
@@ -29,8 +29,8 @@
 - Calculates empirical **Asset Beta vs. SOL**, **Weighted Portfolio Beta**, **Projected Crash Drawdown** under an interactive `-10%` to `-60%` SOL shock slider, and a live **Pearson ($r$) Return Correlation Matrix** across 30-day CoinGecko OHLCV returns.
 - Includes optional wallet message signing (`Sign On-Chain Risk Mandate`) committing your Kelly risk cap in writing.
 
-### 4. Paper-Trading Risk Journal (`localStorage` + Live Mark-to-Market)
-- Log pre-sized paper trades directly from Tab 1 into a persistent browser ledger, verify Kelly compliance discipline, and refresh **Unrealized P&L** live against CoinGecko multi-token pricing.
+### 4. Paper-Trading Risk Journal (`localStorage` + Live Mark-to-Market & CSV Export)
+- Log pre-sized paper trades directly from Tab 1 into a persistent browser ledger with color-coded Kelly verdict badges, refresh **Unrealized P&L** live against CoinGecko multi-token pricing, and export the full trade ledger via **`↓ Export CSV`**.
 
 ---
 

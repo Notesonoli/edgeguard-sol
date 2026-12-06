@@ -94,6 +94,20 @@ describe('EdgeGuard Quant Engine', () => {
     assert.ok(lp.ilAt1SigmaPct < 0);
     assert.ok(lp.outOfRangeProbPct > 0 && lp.outOfRangeProbPct < 100);
     assert.equal(lp.payoffCurve.length, 21);
+
+    // Realistic SOL/USDC 0.04% fee-tier APR check (~$4.87M TVL, ~$22.26M 24h vol)
+    const solUsdc = computeClmmLpAnalysis({
+      capitalUsd: 2500,
+      currentPrice: 62.11,
+      minPricePct: -20,
+      maxPricePct: 25,
+      poolReserveUsd: 4_870_000,
+      poolVolume24hUsd: 22_260_000,
+      feeTierPct: 0.04,
+      annualizedVolPct: 91.9,
+      horizonDays: 30,
+    });
+    assert.ok(solUsdc.concentratedAprPct >= 50 && solUsdc.concentratedAprPct <= 150);
   });
 
   it('computes portfolio Beta vs SOL and -30% crash drawdown impact', () => {
