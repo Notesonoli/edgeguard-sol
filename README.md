@@ -63,20 +63,23 @@ All responses include CoinGecko caching (`45s`–`120s`) and attribution: *"Onch
 
 ---
 
-## Local Setup & Testing
+## Run it locally
 
-Requirements: **Node.js 22+** (tested on Node `v24.18.0` with native TypeScript execution — zero third-party `npm` dependencies required for tests).
+Requirements: Node.js 22+ and a CoinGecko API key (Analyst or Pro).
 
 ```bash
 git clone https://github.com/Notesonoli/edgeguard-sol.git
 cd edgeguard-sol
+npm install
 
-# Copy .env.example to .env and add your CoinGecko Analyst/Pro key for local wrangler dev
-cp .env.example .env
+# Wrangler reads local secrets from .dev.vars (already in .gitignore)
+cp .env.example .dev.vars        # then put your key in .dev.vars
 
-# Run unit tests (quant math engine + Worker route/syntax validation)
-node --test test/quant.test.ts test/worker.test.ts
+npm run dev                      # wrangler dev, open http://localhost:8787
+npm test                         # quant engine + Worker route tests
 ```
+
+Or skip setup and use the live app: https://edgeguard-sol.nightshift-oli.workers.dev
 
 To deploy your own Worker instance with Wrangler:
 
